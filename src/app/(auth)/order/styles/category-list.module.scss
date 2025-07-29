@@ -1,0 +1,28 @@
+.category-list {
+  width: 0;
+  flex: 1;
+  border-radius: 16px;
+  border: 1px solid var(--Grayscale-300, #eaeaf0);
+  background: var(--Grayscale-100, #fff);
+  padding: 16px 12px;
+  height: calc(100vh - 300px);
+  overflow-y: auto;
+  position: relative;
+  > li:first-child {
+    margin-top: 0;
+  }
+  .empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 197px;
+    color: $AB-grey-500;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    p {
+      margin-top: 12px;
+    }
+  }
+}

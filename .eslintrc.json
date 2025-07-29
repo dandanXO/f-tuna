@@ -1,0 +1,15 @@
+{
+  "extends": ["next/core-web-vitals", "plugin:prettier/recommended"],
+  "plugins": ["unused-imports"],
+  "rules": {
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": true,
+        "endOfLine": "auto",
+        "semi": false
+      }
+    ], // Avoid conflict rule between Prettier and Airbnb Eslint
+    "unused-imports/no-unused-imports": "error"
+  }
+}

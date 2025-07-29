@@ -1,0 +1,123 @@
+.formWrap {
+  padding: 0 16px;
+  height: 100%;
+
+  .balance {
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    i {
+      display: block;
+      width: 24px;
+      height: 24px;
+      background: url('/assets/wallet/icon_refresh.svg') no-repeat center center;
+      background-size: 100% 100%;
+      cursor: pointer;
+
+      .rotating {
+        animation: spin 1s linear infinite;
+      }
+    }
+  }
+
+  .bottomActions {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .tabs-list {
+    width: 150px;
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f8f8;
+    color: #808089;
+    border-radius: 60px;
+    font-weight: 500;
+    position: relative;
+    &:after {
+      content: '';
+      position: absolute;
+      width: 75px;
+      height: 100%;
+      background: #dfbf83;
+      border-radius: 60px;
+      transition: 0.3s ease-out;
+    }
+    &.active:after {
+      transform: translateX(75px);
+    }
+    .tabs-trigger {
+      flex: 1;
+      height: 100%;
+      width: 75px;
+      transition: color 0.3s ease-out;
+      border-radius: 60px;
+      z-index: 1;
+      &.active {
+        color: #27272a;
+      }
+    }
+  }
+}
+
+.promptDialog {
+  padding: 20px 12px 12px 12px;
+  font-size: 12px;
+  color: #27272a;
+  line-height: 20px;
+  border-radius: 16px;
+  box-shadow: 0px -10px 25px 0px rgba(0, 0, 0, 0.25);
+
+  .title {
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  .limitAmount {
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .withdrawGuide {
+    display: flex;
+    padding: 12px 0 12px 12px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: #ffebeb;
+    color: #bb1313;
+    font-size: 12px;
+    line-height: 20px;
+
+    p {
+      flex: 1;
+    }
+
+    i {
+      width: 45px;
+      height: 45px;
+      background: url('/assets/wallet/icon_guide.svg') no-repeat center center;
+    }
+  }
+
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

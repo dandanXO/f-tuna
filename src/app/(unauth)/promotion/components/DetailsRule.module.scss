@@ -1,0 +1,19 @@
+.ruleContainer {
+  margin-top: 16px;
+  width: 100%;
+  .promotionRuleTitle {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+
+    &.alignCenter {
+      text-align: center;
+    }
+  }
+  .promotionRuleSection {
+    font-size: 12px;
+    margin-top: 8px;
+    white-space: break-spaces;
+    font-family: inherit;
+  }
+}

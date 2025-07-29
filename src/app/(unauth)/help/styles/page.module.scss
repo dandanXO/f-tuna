@@ -1,0 +1,85 @@
+.help {
+  // font-family: Poppins;
+  width: 1200px;
+  .help-title {
+    // font-family: Poppins;
+    color: #ffffff;
+    height: 74px;
+    padding: 12px;
+    .help-title-top {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 26px;
+      letter-spacing: 0em;
+      text-align: center;
+    }
+    .help-title-bottom {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: 0em;
+      text-align: center;
+    }
+  }
+  .buttons {
+    display: flex;
+    .button {
+      height: 48px;
+      border-radius: 60px;
+      background: #27272a;
+      padding: 15px 20px;
+      // font-family: Poppins;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: 0em;
+      text-align: center;
+      color: #ffffff;
+      margin-right: 30px;
+      &:hover {
+        cursor: pointer;
+        background: #dfbf83;
+      }
+    }
+    .button-title {
+      padding: 12px 40px;
+    }
+    .button-back {
+      // font-family: Poppins;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 20px;
+      letter-spacing: 0em;
+      text-align: center;
+      color: #000000;
+      background: #ffffff;
+      display: flex;
+      .img-back {
+        height: 20px;
+        width: 12px;
+        margin-right: 20px;
+      }
+      &:hover {
+        cursor: pointer;
+        background: #717275;
+      }
+    }
+    .button-active {
+      background: #dfbf83;
+    }
+  }
+  .contents {
+    padding: 12px 16px;
+    gap: 12px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #eaeaf0;
+    margin-top: 20px;
+    box-shadow: 0 0 4px 0 #00000033;
+  }
+  .contents-sports {
+    /*display: flex; !* 将容器设置为flex布局 *!
+    justify-content: center; !* 在主轴上居中对齐子项目 *!
+    align-items: center; !* 在交叉轴上居中对齐子项目 *!*/
+  }
+}

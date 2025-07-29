@@ -1,0 +1,25 @@
+.img-button {
+  .img {
+    width: 19px;
+    height: 16px;
+    position: relative;
+  }
+  .text {
+    //font-family: Poppins
+    font-size: 7px;
+    font-weight: 400;
+    line-height: 7px;
+    letter-spacing: 0em;
+    text-align: center;
+    color: #27272a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+  &:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+  }
+}

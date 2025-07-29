@@ -1,0 +1,91 @@
+.setting {
+  .setting-home {
+    display: flex;
+    border-top: 1px solid #eaeaf0;
+    border-bottom: 1px solid #eaeaf0;
+    margin: 0 -22px;
+    .left-menus {
+      width: 280px;
+      border-right: 1px solid #eaeaf0;
+      height: 532px;
+      padding: 10px;
+      .menu-item {
+        width: 256px;
+        height: 44px;
+        padding: 12px;
+        background: #ffffff;
+        radius: 12px;
+        //font-family: Poppins;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0em;
+        text-align: left;
+        &:hover {
+          cursor: pointer;
+          background: rgba(248, 248, 248, 0.55);
+        }
+      }
+      .menu-item-active {
+        width: 256px;
+        height: 44px;
+        padding: 12px;
+        radius: 12px;
+        //font-family: Poppins;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0em;
+        text-align: left;
+
+        background: #f8f8f8;
+        &:hover {
+          cursor: pointer;
+        }
+      }
+      .logout-bts {
+        position: absolute;
+        bottom: 34px;
+        button {
+          width: 256px;
+          height: 48px;
+          padding: 8px 12px;
+          border-radius: 40px;
+          gap: 20px;
+          background: #eaeaf0;
+          color: #27272a;
+          //font-family: Poppins;
+          font-size: 12px;
+          font-weight: 700;
+          line-height: 20px;
+          letter-spacing: 0em;
+          text-align: center;
+          &:hover {
+            background: rgba(39, 39, 42, 0.54);
+            color: #ffffff;
+          }
+        }
+      }
+    }
+    .right-from {
+      width: 520px;
+      height: 532px;
+      padding: 20px;
+    }
+  }
+  .setting-bottom {
+    width: 800px;
+    height: 28px;
+    padding: 4px 0;
+    gap: 10px;
+    position: absolute;
+    //font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0em;
+    text-align: center;
+
+    color: #1e1e1e;
+  }
+}

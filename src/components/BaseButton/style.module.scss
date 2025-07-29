@@ -1,0 +1,55 @@
+.baseButton {
+  display: flex;
+  width: 138px;
+  height: 48px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  border-radius: 40px;
+  background: #27272a;
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+
+  .icon {
+    width: 24px;
+    height: 24px;
+
+    &.in {
+      background: url('/assets/common/icon_in.svg') no-repeat center center;
+      background-size: 100% 100%;
+    }
+
+    &.customer {
+      background: url('/assets/common/icon_customer.svg') no-repeat center
+        center;
+      background-size: 100% 100%;
+    }
+
+    &.confirm {
+      background: url('/assets/common/icon_confirm.svg') no-repeat center center;
+      background-size: 100% 100%;
+    }
+  }
+
+  &:disabled {
+    background: #f5f5fa;
+    color: #c4c4cf;
+    opacity: 1;
+    box-shadow: none;
+
+    .icon {
+      &.in {
+        background: url('/assets/common/icon_in__disabled.svg') no-repeat center
+          center;
+        background-size: 100% 100%;
+      }
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: none;
+  }
+}

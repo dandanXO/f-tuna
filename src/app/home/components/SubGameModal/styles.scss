@@ -1,0 +1,35 @@
+.tab {
+  border-width: 1px;
+  border-color: transparent;
+  &:hover {
+    background: #38383d;
+  }
+}
+
+.tab-active {
+  background: linear-gradient(326.8deg, #e9c98c 7.42%, #fdf3e1 95.06%);
+  border: 1px solid #dfbf83;
+  color: #27272a;
+  &:hover {
+    background: linear-gradient(326.8deg, #e9c98c 7.42%, #fdf3e1 95.06%);
+    color: #27272a;
+  }
+}
+.GameShowcaseContainer {
+  &::-webkit-scrollbar {
+    width: 5px;
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+  }
+  &:hover::-webkit-scrollbar {
+    display: block;
+  }
+}

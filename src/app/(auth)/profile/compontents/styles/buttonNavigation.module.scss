@@ -1,0 +1,29 @@
+.buttons-inline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  > button {
+    margin: 10px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #eaeaf0;
+    color: #808089;
+
+    img {
+      width: 24px;
+      height: 24px;
+      margin-right: 2px;
+    }
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+  .actived {
+    border: 1px solid #c8aa72 !important;
+    background: #fffbf3 !important;
+    color: #000000;
+  }
+}

@@ -1,0 +1,125 @@
+.order-panel {
+  padding: 0 12px;
+
+  &.process,
+  &.success,
+  &.fail {
+    padding: 0;
+
+    &.fail .order-no {
+      background: #ffebeb;
+
+      .status {
+        color: #8f0000;
+      }
+    }
+
+    &.process {
+      .status {
+        position: relative;
+        padding-right: 20px;
+
+        &::after {
+          position: absolute;
+          content: '';
+          width: 20px;
+          height: 20px;
+          background: url('/assets/wallet/icon_process.svg') no-repeat center
+            center;
+          background-size: 100% 100%;
+          animation: rotate 1s linear infinite;
+        }
+      }
+    }
+
+    .order-no {
+      display: flex;
+      align-items: center;
+      height: 56px;
+      padding: 12px 12px 8px 12px;
+      border-radius: 16px 16px 0 0;
+      background: #fffbf3;
+
+      .status {
+        margin-left: auto;
+        color: #c8aa72;
+        text-align: right;
+        font-weight: 700;
+      }
+    }
+
+    .order-amount {
+      padding: 0 12px;
+    }
+  }
+
+  .order-no {
+    display: flex;
+    align-items: center;
+
+    .copy-button {
+      margin-right: 4px;
+    }
+  }
+
+  .order-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 90px;
+
+    .amount {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      margin: 0 8px;
+
+      span {
+        margin: 0 8px;
+        max-width: 120px;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .line {
+        flex: 1;
+        height: 2px;
+        background: #27272a;
+      }
+
+      .left,
+      .right {
+        flex: 1;
+        display: flex;
+        align-items: center;
+
+        .line {
+          flex: 1;
+        }
+
+        .arrow {
+          width: 15px;
+          height: 15px;
+          background: url('/assets/wallet/icon_arrow.svg') no-repeat center
+            center;
+          background-size: 100% 100%;
+        }
+
+        &.left {
+          .arrow {
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

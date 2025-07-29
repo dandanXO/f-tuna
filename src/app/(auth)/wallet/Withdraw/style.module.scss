@@ -1,0 +1,13 @@
+.withdraw {
+  flex: 1;
+  position: relative;
+
+  .loadingWrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+  }
+}

@@ -1,0 +1,391 @@
+.order-item {
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--Grayscale-300, #eaeaf0);
+  background: var(--Grayscale-100, #fff);
+  &:first-child {
+    margin-top: 0px;
+  }
+  &.pending,
+  &.draw {
+    .money {
+      .wallet {
+        background-color: $AB-grey-900;
+      }
+      .game-pic {
+        border-radius: 12px;
+      }
+      .bet-money {
+        .arrow {
+          &::after {
+            background-color: $AB-grey-900;
+          }
+        }
+      }
+    }
+  }
+  &.win {
+    .item-t {
+      border-radius: 16px 16px 0px 0px;
+      background: linear-gradient(270deg, #e9c98c -46.84%, #fff 74.73%);
+    }
+    .money {
+      .wallet {
+        background: var(--Primary-Gold-600, #c8aa72);
+      }
+    }
+    .bet-money {
+      .arrow {
+        transform: rotate(180deg);
+        img {
+          transform: rotate(180deg);
+        }
+        &::after {
+          background-color: var(--Primary-Gold-600, #c8aa72) !important;
+        }
+      }
+    }
+  }
+
+  &.failed {
+    .item-t {
+      border-radius: 16px 16px 0px 0px;
+      background: transparent;
+    }
+    .money {
+      .wallet {
+        background: var(--Grayscale-500, #808089);
+      }
+    }
+    .money-detail {
+      color: var(--Grayscale-500, #808089);
+    }
+    .bet-money {
+      .arrow {
+        transform: rotate(180deg);
+        img {
+          transform: rotate(180deg);
+        }
+        &::after {
+          background-color: var(--Grayscale-500, #808089) !important;
+        }
+      }
+    }
+  }
+
+  &.pending {
+    .item-t {
+      border-radius: 16px 16px 0px 0px;
+      background: linear-gradient(270deg, #191610 -46.84%, #fff 74.73%);
+    }
+  }
+
+  &.lose {
+    .item-t {
+      border-radius: 16px 16px 0px 0px;
+      background: linear-gradient(270deg, #dfb7b7 -46.84%, #fff 74.73%);
+    }
+    .money {
+      .wallet {
+        background: #bb1313;
+      }
+      .game-pic {
+        border-radius: 12px;
+      }
+    }
+  }
+
+  &.win,
+  &.lose {
+    .item-t {
+      .badge {
+        right: 7px;
+        top: 10px;
+      }
+    }
+  }
+
+  &.draw {
+    .money {
+      .bet-money {
+        .arrow {
+          transform: rotate(180deg);
+          img {
+            // display: none;
+          }
+          &::after {
+            background-color: $AB-grey-900;
+          }
+        }
+      }
+    }
+  }
+  .item-t {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+    padding: 0 12px;
+    position: relative;
+    cursor: pointer;
+    .left {
+      display: flex;
+      .copy {
+        margin-right: 10px;
+        img {
+          vertical-align: middle;
+        }
+      }
+      .game-name {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+    }
+    .badge {
+      position: absolute;
+      right: 10px;
+      top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+    }
+  }
+  .money {
+    display: flex;
+    height: 60px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    padding: 0 12px;
+    .wallet {
+      display: flex;
+      width: 45px;
+      height: 45px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 45px;
+      background: var(--Primary-Gold-600, #c8aa72);
+    }
+    .bet-money {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      white-space: nowrap;
+      .arrow {
+        width: 100%;
+        position: relative;
+        height: 20px;
+        img {
+          width: 6px;
+          position: absolute;
+          right: 0;
+          top: 5px;
+        }
+        &::after {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          content: '';
+          width: calc(100% - 10px);
+          height: 2px;
+          background-color: #bb1313;
+        }
+      }
+      .money-detail {
+        position: absolute;
+        width: auto;
+        height: auto;
+        left: 50%;
+        top: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        background-color: white;
+        padding: 0 8px;
+        text-align: center;
+        .win-detail {
+          font-size: 14px;
+          .base {
+            text-align: center;
+
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+          }
+          &.win {
+            color: var(--Primary-Gold-500, #dfbf83);
+            text-align: center;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+            .earn-text {
+              color: var(--Primary-Gold-500, #dfbf83);
+              text-align: center;
+
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+            .base {
+              color: var(--Primary-Gold-400, #f3d7a3);
+            }
+          }
+          &.lose {
+            font-size: 14px;
+            color: #bb1313;
+            .base {
+              color: #f35757;
+              font-size: 10px;
+              font-weight: 500;
+              line-height: 15px; /* 150% */
+            }
+          }
+          &.pending,
+          &.draw {
+            .base {
+              color: var(--Grayscale-400, #c4c4cf);
+              text-align: center;
+              font-size: 10px;
+              line-height: 15px; /* 150% */
+            }
+          }
+        }
+      }
+    }
+    .game-pic {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--Primary-Gold-Linear-Primary, #e9c98c);
+      background-color: $AB-grey-900;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border-radius: 50%;
+      &.win,
+      &.failed {
+        border-radius: 12px;
+      }
+      :deep(.van-image) {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      :deep(img) {
+        width: 25px;
+        height: auto;
+      }
+    }
+  }
+  .info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    .game-name {
+    }
+    .time {
+      white-space: nowrap;
+    }
+  }
+  .drop-down {
+    padding: 8px 12px 12px 12px;
+    .drop-down-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--Grayscale-800, #27272a);
+      /* 14 - Body text 1/M */
+
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 20px; /* 142.857% */
+      .drop-down-title-text {
+        &.has-padding-right {
+          padding-right: 14px;
+          cursor: pointer;
+        }
+        &.has-title {
+          .title {
+            padding-right: 20px;
+          }
+          .content {
+            max-width: 200px;
+            word-wrap: break-word;
+          }
+        }
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        &.drop-down-title-text-hidden {
+          visibility: hidden;
+        }
+        .title {
+          white-space: nowrap;
+        }
+      }
+      .arrow {
+        img {
+          cursor: pointer;
+          transform: rotate(0deg);
+          transition: all 0.3s ease-in-out;
+          vertical-align: middle;
+        }
+
+        .rotate-180 {
+          transform: rotate(180deg);
+        }
+      }
+    }
+    .drop-down-content {
+      &.has-padding-right {
+        padding-right: 18px;
+      }
+      ul {
+        border-bottom: solid thin #eaeaf0;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        &:last-child {
+          border: none;
+          padding-bottom: 0px;
+          margin-bottom: 0px;
+        }
+        li {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          color: var(--Grayscale-500, #808089);
+
+          /* 12 - Body text 0, Descript, Caption/RE */
+
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 20px; /* 166.667% */
+          &:not(.no-padding-right) {
+            padding-right: 6px;
+          }
+          .title {
+            white-space: nowrap;
+            // display: none;
+          }
+          .content {
+            &.teamvs,
+            &.playOptionNameAndOddsValue {
+              color: var(--Grayscale-800, #27272a);
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

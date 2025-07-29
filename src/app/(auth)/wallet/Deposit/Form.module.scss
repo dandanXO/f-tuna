@@ -1,0 +1,10 @@
+.formWrap {
+  padding: 0 16px;
+
+  .bottomActions {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+}

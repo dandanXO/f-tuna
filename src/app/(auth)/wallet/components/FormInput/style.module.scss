@@ -1,0 +1,38 @@
+.formInputWrapper {
+  margin-top: 16px;
+
+  .formInput {
+    margin-bottom: 12px;
+    height: 40px;
+    line-height: 30px;
+    padding: 5px 12px;
+    border-radius: 10px;
+    border: 1px solid #c8aa72;
+    color: #c8aa72;
+    font-size: 20px;
+    outline: none;
+
+    &[type='number']::-webkit-inner-spin-button,
+    &[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &:focus {
+      box-shadow: none;
+    }
+
+    &.highlight {
+      border: 1px solid rgba(200, 170, 114, 0.5);
+      background: linear-gradient(135deg, #c5a76e 0%, #f0d39b 100%);
+      color: #ffffff;
+    }
+  }
+
+  .tips {
+    color: #808089;
+    text-align: right;
+    font-weight: 400;
+    line-height: 20px;
+  }
+}

@@ -1,0 +1,81 @@
+// 定义主题变量
+// 字体大小
+$AB-font-size-x-sm: var(
+  --AB-font-size-x-sm,
+  10px
+); //当组件size为'x-sm'时使用此字号大小
+$AB-font-size-sm: var(
+  --AB-font-size-sm,
+  12px
+); //当组件size为'sm'时使用此字号大小
+$AB-font-size-base: var(
+  --AB-font-size-base,
+  14px
+); //当组件size为'base'时使用此字号大小
+$AB-font-size-md: var(
+  --AB-font-size-md,
+  16px
+); //当组件size为'md'时使用此字号大小
+$AB-font-size-lg: var(
+  --AB-font-size-lg,
+  18px
+); //当组件size为'lg'时使用此字号大小
+$AB-font-size-2x-lg: var(
+  --AB-font-size-2x-lg,
+  24px
+); //当组件size为'2x-lg'时使用此字号大小
+$AB-font-size-4x-lg: var(
+  --AB-font-size-4x-lg,
+  32px
+); //当组件size为'4x-lg'时使用此字号大小
+$AB-font-size-5x-lg: var(
+  --AB-font-size-5x-lg,
+  40px
+); //当组件size为'5x-lg'时使用此字号大小
+$AB-font-size-6x-lg: var(
+  --AB-font-size--6x-lg,
+  64px
+); //当组件size为'6x-lg'时使用此字号大小
+// 字重
+$AB-font-weight-regular: var(--AB-font-weight-regular, 400); // 一般字重
+$AB-font-weight-medium: var(--AB-font-weight-medium, 500); // 中等字重
+$AB-font-weight-bold: var(--AB-font-weight-bold, 600); // 加粗字重
+
+// 主颜色
+$AB-primary-100: var(--AB-primary-100, #fffbf3); // 主色-100
+$AB-primary-200: var(--AB-primary-200, #fbf4e6); // 主色-200
+$AB-primary-300: var(--AB-primary-300, #fbe6be); // 主色-300
+$AB-primary-400: var(--AB-primary-400, #f3d7a3); // 主色-400
+$AB-primary-500: var(--AB-primary-500, #dfbf83); // 主色-500
+$AB-primary-600: var(--AB-primary-600, #c8aa72); // 主色-600
+
+// 副色
+$AB-secondary-100: var(--AB-secondary-100, #ffebeb); // 副色-100
+$AB-secondary-200: var(--AB-secondary-200, #ffc8c8); // 副色-200
+$AB-secondary-300: var(--AB-secondary-300, #f35757); // 副色-300
+$AB-secondary-400: var(--AB-secondary-400, #d52121); // 副色-400
+$AB-secondary-500: var(--AB-secondary-500, #bb1313); // 副色-500
+$AB-secondary-600: var(--AB-secondary-600, #8f0000); // 副色-600
+
+// 蓝色
+$AB-blue-100: var(--AB-blue-100, #eaf0ff); // 副色-100
+$AB-blue-200: var(--AB-blue-200, #acc4ff); // 副色-200
+$AB-blue-300: var(--AB-blue-300, #82a6ff); // 副色-300
+$AB-blue-400: var(--AB-blue-400, #5989ff); // 副色-400
+$AB-blue-500: var(--AB-blue-500, #2f6bff); // 副色-500
+$AB-blue-600: var(--AB-blue-600, #1b54e0); // 副色-600
+
+// 灰色
+$AB-grey-100: var(--AB-grey-100, #ffffff); // 灰色-100
+$AB-grey-150: var(--AB-grey-150, #f8f8f8); // 灰色-150
+$AB-grey-200: var(--AB-grey-200, #f5f5fa); // 灰色-200
+$AB-grey-300: var(--AB-grey-300, #eaeaf0); // 灰色-300
+$AB-grey-400: var(--AB-grey-400, #f3d7a3); // 灰色-400
+$AB-grey-500: var(--AB-grey-500, #c4c4cf); // 灰色-500
+$AB-grey-600: var(--AB-grey-600, #515158); // 灰色-600
+$AB-grey-700: var(--AB-grey-700, #38383d); // 灰色-700
+$AB-grey-800: var(--AB-grey-800, #27272a); // 灰色-800
+$AB-grey-900: var(--AB-grey-900, #1e1e1e); // 灰色-900
+
+$AB-text: $AB-grey-900;
+$AB-highlight: $AB-primary-500;

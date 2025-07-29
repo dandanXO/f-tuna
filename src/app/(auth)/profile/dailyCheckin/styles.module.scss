@@ -1,0 +1,243 @@
+.dailyCheckin {
+  width: 1200px;
+  font-size: 10px;
+  color: #27272a;
+
+  .content {
+    position: relative;
+    padding: 12px;
+    min-height: 336px;
+    border-radius: 16px;
+    border: 1px solid #eaeaf0;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+
+    .header {
+      position: relative;
+      display: flex;
+      gap: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(200, 170, 114, 0.25);
+
+      .headerItem {
+        position: relative;
+        flex: 1;
+        color: #1e1e1e;
+
+        &:not(:last-child):before {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          content: '';
+          width: 1px;
+          height: 12px;
+          background: rgba(200, 170, 114, 0.25);
+        }
+
+        .value {
+          color: #27272a;
+          font-size: 14px;
+          font-weight: 600;
+          line-height: 20px;
+        }
+      }
+    }
+
+    .progress {
+      .progressText {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #1e1e1e;
+        font-size: 10px;
+
+        span:last-child {
+          color: #27272a;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 20px;
+        }
+      }
+
+      .progressBar {
+        position: relative;
+        margin-top: 4px;
+        height: 12px;
+        border-radius: 24px;
+        background: #fbe6be;
+
+        .progressPortion {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 0;
+          height: 100%;
+          border-radius: 24px;
+          background: #dfbf83;
+          transition: all 0.3s ease-out;
+        }
+      }
+    }
+
+    .checkinList {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+
+      .checkinItem {
+        margin-top: 12px;
+      }
+    }
+
+    .loading {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  .rules {
+    margin-top: 20px;
+    padding: 20px 16px;
+    border-radius: 16px;
+    border: 1px solid #eaeaf0;
+    background: #ffffff;
+    line-height: 20px;
+    font-size: 12px;
+
+    p {
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 0 0 8px 0;
+      white-space: break-spaces;
+      font-family: inherit;
+      font-weight: 400;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.checkinItem {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  width: 185px;
+  height: 75px;
+  border-radius: 12px;
+  border: 1px solid #eaeaf0;
+  background: #f8f8f8;
+  margin-right: 12px;
+
+  &:nth-child(6n) {
+    margin-right: 0;
+  }
+
+  &:last-child:not(:nth-child(6n)) {
+    margin-right: auto;
+  }
+
+  &.active {
+    border: 1px solid #c8aa72;
+    background: linear-gradient(327deg, #e9c98c 7.42%, #fdf3e1 95.06%);
+
+    .button {
+      background: #27272a !important;
+    }
+  }
+
+  &.pending {
+    border: 1px solid #fbe6be;
+    background: linear-gradient(
+      327deg,
+      rgba(233, 201, 140, 0.6) 7.42%,
+      rgba(253, 243, 225, 0.6) 95.06%
+    );
+
+    .button {
+      background: #c8aa72 !important;
+    }
+  }
+
+  .day {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 15px;
+  }
+
+  .amount {
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+    line-height: 20px;
+    font-size: 14px;
+    font-weight: 600;
+
+    i {
+      margin-left: 2px;
+      width: 16px;
+      height: 16px;
+      background: url('/assets/profile/dailyCheckin/currency.svg') no-repeat
+        center center;
+      background-size: 100% 100%;
+    }
+  }
+
+  .button {
+    padding: 2px 4px;
+    width: 65px;
+    height: 18px;
+    border-radius: 20px;
+    background: #808089;
+    color: #ffffff;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 1;
+    border: none;
+
+    &:disabled {
+      background: #808089;
+      color: #ffffff;
+    }
+  }
+}
+
+.checkinDialog {
+  padding: 20px 12px 12px 12px;
+  font-size: 12px;
+  color: #27272a;
+  line-height: 20px;
+  box-shadow: 0px -10px 25px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 24px;
+  border: 2px solid #eaeaf0;
+  background: #ffffff;
+  text-align: center;
+
+  .checkinDialogContent {
+    padding: 0 35px;
+
+    .primary-text {
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    img {
+      margin: 0 auto;
+    }
+  }
+
+  .checkinDialogButton {
+    margin-bottom: 12px;
+    width: 100%;
+  }
+}

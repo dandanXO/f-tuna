@@ -1,0 +1,13 @@
+.progress {
+  .progress-root {
+    width: 100%;
+    height: 12px;
+    border-radius: 12px;
+    background: #f5f5fa;
+  }
+  .progress-indicator {
+    border-radius: 12px;
+    height: 12px;
+    background: linear-gradient(180deg, #d7b980 0%, #e9cc94 100%);
+  }
+}

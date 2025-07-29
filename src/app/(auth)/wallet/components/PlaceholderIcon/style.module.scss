@@ -1,0 +1,24 @@
+.placeholderIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #282828;
+
+  i {
+    width: 20px;
+    height: 20px;
+
+    &.user {
+      background: url('/assets/wallet/icon_user.svg') no-repeat center center;
+      background-size: 100% 100%;
+    }
+
+    &.wallet {
+      background: url('/assets/wallet/icon_wallet.svg') no-repeat center center;
+      background-size: 100% 100%;
+    }
+  }
+}

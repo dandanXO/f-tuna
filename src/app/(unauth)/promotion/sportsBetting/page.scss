@@ -1,0 +1,325 @@
+.sports-betting-detail {
+  margin-top: -20px;
+  display: flex;
+  flex-direction: column;
+  .user-promo-data {
+    display: flex;
+    height: 164px;
+    gap: 16px;
+    flex-direction: column;
+    margin-bottom: 16px;
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .user-title {
+      color: #27272a;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px; /* 133.333% */
+    }
+    .join-btn {
+      display: flex;
+      width: 171px;
+      height: 48px;
+      padding: 8px 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      border-radius: 40px;
+      background: #27272a;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 20px; /* 166.667% */
+    }
+
+    .record-info {
+      display: flex;
+      flex-direction: column;
+      height: 100px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid #eaeaf0;
+      background: #fff;
+
+      .record-label {
+        color: #27272a;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px; /* 150% */
+        padding: 8px;
+      }
+      .user-amount-box {
+        display: flex;
+        background: #fff;
+        justify-content: flex-end;
+        height: 44px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #eaeaf0;
+        gap: 8px;
+        color: #27272a;
+        text-align: right;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 32px; /* 133.333% */
+        align-items: baseline;
+
+        .icon {
+          cursor: pointer;
+        }
+        @keyframes rotate {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        .rotate {
+          animation: rotate 0.3s linear;
+        }
+      }
+
+      .record-desc {
+        display: flex;
+        height: 44px;
+        padding: 6px 12px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 6px;
+        border: 1px solid #eaeaf0;
+        background: #f5f5fa;
+      }
+    }
+  }
+  .match-divider {
+    height: 1px;
+    background: #eaeaf0;
+    width: 100%;
+  }
+
+  .betting-match-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 16px;
+
+    .matching-block {
+      width: 100%;
+    }
+
+    .match-title {
+      text-align: center;
+      margin-top: 24px;
+      margin-bottom: 16px;
+      color: #27272a;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 40px; /* 125% */
+    }
+
+    .match-desc {
+      height: 155px;
+      background-image: url('/promotion/betting-bg.jpeg');
+      background-size: 100% auto;
+      border-radius: 16px 16px 24px 24px;
+      background-position: center -268px;
+
+      .match-top {
+        display: flex;
+        height: 119px;
+        padding: 16px 12px;
+        justify-content: space-around;
+        align-items: flex-start;
+        gap: 16px;
+        border-radius: 16px 16px 0px 0px;
+        //background-image:url("/promotion/betting-bg.jpeg");
+        ////background-repeat: repeat-y;
+        //background-size: 100% auto;
+        //background: url('/promotion/betting-bg.jpeg') lightgray 50% / cover no-repeat, #FFF;
+        //background-image: lightgray 50% / cover no-repeat, #FFF;
+        box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.1);
+
+        .match-column {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: center;
+          padding: 8px 0px;
+          width: 100%;
+        }
+
+        .match-team {
+          color: #fff;
+          text-align: center;
+          font-size: 24px;
+          font-weight: 700;
+          line-height: 32px; /* 133.333% */
+        }
+        .betting-button {
+          padding: 5.5px 12px;
+          border-radius: 20px;
+          background: #dfbf83;
+          color: #1e1e1e;
+          text-align: center;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 20px; /* 142.857% */
+          margin-top: 8px;
+          max-width: 90px;
+
+          &:disabled {
+            background: #808089;
+          }
+        }
+      }
+
+      .match-bottom {
+        display: flex;
+        height: 36px;
+        padding: 8px 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        border-radius: 0px 0px 24px 24px;
+        border-top: 1px solid #c8aa72;
+        background: #27272a;
+        text-align: center;
+        font-size: 12px;
+        color: #fff;
+        font-weight: 400;
+        line-height: 20px;
+
+        .match-label {
+          //position: relative;
+          font-size: 14px;
+          font-weight: 700;
+        }
+
+        .match-span {
+          //position: relative;
+          font-size: 12px;
+          font-weight: 400;
+        }
+
+        .split-line {
+          //position: relative;
+          color: #808089;
+        }
+
+        .fixed-desc {
+          //position: relative;
+        }
+      }
+    }
+
+    .betting-reward {
+      width: 100%;
+      margin-top: 24px;
+      margin-bottom: 8px;
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 8px;
+        box-shadow: 0px 2px 4px 1px rgba(221, 227, 249, 0.8);
+
+        th,
+        td {
+          width: 25%;
+          text-align: center;
+          padding: 8px;
+          //max-height: 36px;
+          font-size: 12px;
+          font-weight: 400;
+          line-height: 20px;
+          border-bottom: 1px solid rgba(221, 227, 249, 0.8);
+        }
+
+        th {
+          color: #fff;
+          font-weight: 500;
+          background: #c8aa72;
+          border-right: 1px solid #fff;
+          &:first-child {
+            border-radius: 8px 0 0 0;
+          }
+
+          &:last-child {
+            border-radius: 0 8px 0 0;
+            border-right: none;
+          }
+        }
+
+        td {
+          color: #27272a;
+          border-right: 1px solid rgba(221, 227, 249, 0.8);
+        }
+
+        tr:last-child td {
+          //border-bottom: none;
+        }
+
+        td:last-child {
+          border-right: none;
+        }
+
+        tr:last-child td:first-child {
+          border-radius: 0 0 0 8px;
+        }
+
+        tr:last-child td:last-child {
+          border-radius: 0 0 8px 0;
+        }
+
+        .merged-cell {
+          text-align: center;
+          vertical-align: middle;
+          border-left: 1px solid rgba(221, 227, 249, 0.8);
+        }
+      }
+
+      .betting-times {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin: 16px auto;
+        color: #27272a;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+
+        .time-content {
+          flex: 1;
+          text-align: center;
+          position: relative;
+        }
+
+        .time-label {
+          font-weight: 700;
+        }
+
+        .time-content:not(:last-child)::after {
+          content: '|';
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #808089;
+          font-size: 12px;
+          font-weight: 400;
+          line-height: 20px; /* 166.667% */
+        }
+      }
+    }
+  }
+}

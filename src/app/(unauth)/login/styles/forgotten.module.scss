@@ -1,0 +1,55 @@
+.reset {
+  .password-tips {
+    font-family: Poppins;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 15px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #c4c4cf;
+    margin-top: -12px;
+  }
+  .diff-password-tips {
+    color: #ef4444;
+  }
+  .from-wrapper {
+    flex: 1;
+    color: #27272a;
+    .space-y-8 {
+      .space-y-2 {
+        margin-top: 12px;
+      }
+    }
+  }
+  .from-footer {
+    text-align: right;
+    color: #c4c4cf;
+    font-weight: 400;
+    display: flex;
+    .cancel {
+      width: 138px;
+      height: 48px;
+      border-radius: 48px;
+      display: flex;
+      justify-content: space-around;
+      background: #bb1313;
+      margin-left: 0;
+      .icon {
+        width: auto;
+        height: auto;
+      }
+    }
+    .submit {
+      width: 138px;
+      height: 48px;
+      border-radius: 48px;
+      display: flex;
+      justify-content: space-around;
+      margin-left: auto;
+    }
+  }
+  .icon {
+    width: auto;
+    height: auto;
+  }
+}

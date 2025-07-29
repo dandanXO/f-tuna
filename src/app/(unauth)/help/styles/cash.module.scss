@@ -1,0 +1,40 @@
+.cash-in {
+  // font-family: Poppins;
+  margin-top: 20px;
+  .cash-in-menus {
+    display: inline-flex;
+    border-radius: 60px;
+    background: #f8f8f8;
+    padding: 0;
+    .menu {
+      height: 48px;
+      border-radius: 60px;
+      padding: 10px 20px;
+    }
+    .menu-active {
+      height: 48px;
+      border-radius: 60px;
+      border: 1px solid #f0f0f0;
+      background: #dfbf83;
+      padding: 10px 20px;
+    }
+  }
+  .cash-in-contents {
+    padding: 8px;
+    gap: 22px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #2828281a;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .cash-in-contents-withdraw {
+    padding: 8px;
+    gap: 22px;
+    border-radius: 16px;
+    background: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

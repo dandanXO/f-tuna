@@ -1,0 +1,166 @@
+.applyButton,
+.notLogin {
+  margin: 16px auto 0;
+  width: 296px;
+  height: 48px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.preheatWrap {
+  .preheatContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 16px;
+    padding: 24px 16px;
+    border-top: 1px solid #eaeaf0;
+    border-bottom: 1px solid #eaeaf0;
+
+    .numberOfPeople {
+      position: relative;
+      padding-right: 32px;
+      font-weight: 600;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0;
+        width: 1px;
+        height: 68px;
+        background: #eaeaf0;
+      }
+      img {
+        display: inline-block;
+      }
+      .number {
+        margin-left: 12px;
+        font-size: 18px;
+        vertical-align: middle;
+      }
+      .text {
+        margin-top: 8px;
+      }
+    }
+
+    .progressContainer {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      height: 72px;
+      margin: 38px 0;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: #eaeaf0;
+        z-index: 1;
+        border-radius: 10px;
+      }
+
+      .progress {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 0;
+        height: 8px;
+        background: #f3d7a3;
+        z-index: 2;
+        transition: all 0.3s ease-out;
+        border-radius: 10px;
+      }
+
+      .progressStep {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        z-index: 3;
+        background: url('/promotion/details/treasureChest.svg') no-repeat center
+          center;
+        background-size: 100% 100%;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 500;
+
+        &.active {
+          background: url('/promotion/details/treasureChest__active.svg')
+            no-repeat center center;
+          background-size: 100% 100%;
+          cursor: pointer;
+        }
+        &.received {
+          background: url('/promotion/details/treasureChest__received.svg')
+            no-repeat center center;
+          background-size: 100% 100%;
+        }
+
+        .top {
+          position: absolute;
+          top: -25px;
+          width: 100%;
+        }
+
+        .getButton {
+          position: absolute;
+          top: -33px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 86px;
+          height: 24px;
+          font-size: 11px;
+          font-weight: 600;
+        }
+
+        .bottom {
+          position: absolute;
+          bottom: -45px;
+          width: 100%;
+          .number {
+            font-size: 11px;
+            &.active {
+              color: #dfbf83;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .preheatBanners {
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+    .banner {
+      margin-right: 16px;
+      width: 276px;
+      height: 120px;
+      img {
+        width: 100%;
+        height: 100%;
+      }
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+.loading {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.notLogin {
+  margin-top: 50px;
+  font-size: 16px;
+  text-align: center;
+}

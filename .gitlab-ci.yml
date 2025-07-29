@@ -1,0 +1,372 @@
+stages:          # List of stages for jobs, and their order of execution
+  - initialize
+  - build
+  - deploy
+  - notify
+  - rebase
+  - cleanup
+  - other
+
+variables:
+  MR_ID: "$CI_PROJECT_NAME-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA"
+  MR_QA_PREFIX: "mr-$CI_PROJECT_NAME-"
+  MR_QA_ID: "$MR_QA_PREFIX$CI_MERGE_REQUEST_IID"
+  QA_ENV_FILE: "/home/centos/frontend/test/envs/cuckoo.env"
+  QA_URL: "https://pc.abtest11.com"
+  QA_DIR: "/usr/share/nginx/html/qa/pigeon"
+  QA_MR_DOCKER_ID: "cuckoo-app-$CI_MERGE_REQUEST_IID"
+  QA_MR_DOCKER_ID_TEMP: "cuckoo-app-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA"
+  QA_DOCKER_ID: "cuckoo-app-qa"
+  QA_DOCKER_ID_TEMP: "cuckoo-app-qa-$CI_COMMIT_SHORT_SHA"
+  QA_DEFAULT_PORT: 51000
+  CONTAINER_PORT: 80
+  STAGING_URL: "https://www.uat-ab77.com"
+  STAGING_ENV_FILE: "/home/centos/frontend/uat/envs/cuckoo.env"
+  PROD_URL: "https://pc.ab77.com"
+  PROD_ENV_FILE: "/home/centos/frontend/prd/envs/cuckoo.env"
+  TEMP_CACHE_FILE: "temp_cache.txt"
+  ROLLBACK_CACHE_FILE: "rollback_cache.txt"
+  SERVICE_FILE: "service.json"
+  AWS_ECR: "968654660809.dkr.ecr.ap-east-1.amazonaws.com"
+  AWS_ECR_UAT_REPO: "$AWS_ECR/uat_77"
+  AWS_ECR_PROD_REPO: "$AWS_ECR/prod_pc_77"
+  AWS_ECS_UAT_CLUSTER: "uat_77"
+  AWS_ECS_UAT_CLUSTER_SERVICE: "uat_pc_77__service"
+  AWS_ECS_PROD_CLUSTER: "prod_pc_77"
+  AWS_ECS_PROD_CLUSTER_SERVICE: "prod_pc_77_service"
+
+# ------------------- qa job start ------------------- #
+qa-mr-build-job:
+  stage: build
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing $MR_QA_ID
+    url: $QA_URL
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
+  script:
+    - echo 'qa mr build job'
+    - cp $QA_ENV_FILE ./.env
+    - ls -a
+    - sed -i "s/<!-- GIT HASH -->/$CI_COMMIT_SHORT_SHA/g" src/app/layout.tsx
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/$COMMIT_DATE/g" src/app/layout.tsx
+    - docker build -t $QA_MR_DOCKER_ID_TEMP .
+    - echo build success
+
+qa-mr-deploy-job:
+  stage: deploy
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing $MR_QA_ID
+    url: $QA_URL
+    on_stop: stop-this-qa-mr-deployment
+    auto_stop_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
+  script:
+    - echo 'start qa mr deploy job'
+    - docker stop $QA_MR_DOCKER_ID || true
+    - docker rm $QA_MR_DOCKER_ID || true
+    - docker rmi $QA_MR_DOCKER_ID || true
+    - docker tag $QA_MR_DOCKER_ID_TEMP $QA_MR_DOCKER_ID
+    - docker run --restart always --name $QA_MR_DOCKER_ID -d -p $(($QA_DEFAULT_PORT - 1000 + $CI_MERGE_REQUEST_IID%1000)):$CONTAINER_PORT $QA_MR_DOCKER_ID
+    - docker rmi $QA_MR_DOCKER_ID_TEMP || true
+    - echo 'Deploy Success!!'
+    - echo 可以通过添加请求头 "fe-mr:MR_QA_ID" 进行访问
+
+stop-this-qa-mr-deployment:
+  stage: cleanup
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing $MR_QA_ID
+    action: stop
+  when: manual
+  script:
+    - echo 'stop-qa-mr-deploy-job'
+    - docker stop $QA_MR_DOCKER_ID || true
+    - docker rm $QA_MR_DOCKER_ID || true
+    - docker rmi $QA_MR_DOCKER_ID || true
+    - echo 'Stop Success!!'
+    
+qa-build-job:
+  stage: build
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing
+    url: $QA_URL
+  only:
+    - qa
+  script:
+    - echo 'qa build job'
+    - cp $QA_ENV_FILE ./.env
+    - ls -a
+    - sed -i "s/<!-- GIT HASH -->/$CI_COMMIT_SHORT_SHA/g" src/app/layout.tsx
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/$COMMIT_DATE/g" src/app/layout.tsx
+    - docker build -t $QA_DOCKER_ID_TEMP .
+    - echo build success
+
+qa-deploy-job:
+  stage: deploy
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing
+    url: $QA_URL
+  only:
+    - qa
+  script:
+    - echo 'qa deploy job'
+    - docker stop $QA_DOCKER_ID || true
+    - docker rm $QA_DOCKER_ID || true
+    - docker rmi $QA_DOCKER_ID || true
+    - docker tag $QA_DOCKER_ID_TEMP $QA_DOCKER_ID
+    - docker run --restart always --name $QA_DOCKER_ID -d -p $QA_DEFAULT_PORT:$CONTAINER_PORT $QA_DOCKER_ID
+    - docker rmi $QA_DOCKER_ID_TEMP || true
+    - echo 'Deploy Success!!'
+
+# ------------------- uat job start ------------------- #
+uat-initialize-job:
+  stage: initialize
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  environment:
+    name: uat
+    url: $STAGING_URL
+  when: manual
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'master'
+  script:
+    - echo 'uat initialize job'
+    - aws ecr get-login-password --region $AWS_DEFAULT_REGION > $TEMP_CACHE_FILE
+    - ls
+  artifacts:
+    paths:
+      - $TEMP_CACHE_FILE
+
+uat-build-job:
+  stage: build
+  environment:
+    name: uat
+    url: $STAGING_URL
+  needs: [ uat-initialize-job ]
+  tags:
+    - edwin-runner-shell
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'master'
+  script:
+    - ls
+    - cp $STAGING_ENV_FILE ./.env
+    - sed -i "s/<!-- GIT HASH -->/$CI_COMMIT_SHORT_SHA/g" src/app/layout.tsx
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/$COMMIT_DATE/g" src/app/layout.tsx
+    - docker build -t $AWS_ECR_UAT_REPO:uat_$CI_COMMIT_SHORT_SHA .
+    - cat $TEMP_CACHE_FILE  | docker login --username AWS --password-stdin $AWS_ECR
+    - docker push $AWS_ECR_UAT_REPO:uat_$CI_COMMIT_SHORT_SHA
+    - echo build success
+  dependencies:
+    - uat-initialize-job
+  artifacts:
+    paths:
+      - $TEMP_CACHE_FILE
+
+uat-deploy-job:
+  stage: deploy
+  environment:
+    name: uat
+    url: $STAGING_URL
+  tags:
+    - edwin-runner-docker
+  needs: [ uat-build-job ]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'master'
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  script:
+    - ls
+    - sed "s/<%=imageVersion%>/uat_$CI_COMMIT_SHORT_SHA/" cicd/taskDefinition.uat.json > taskDefinition_temp.json
+    - taskDefinitionArn=$(aws ecs register-task-definition --cli-input-json file://taskDefinition_temp.json --query "taskDefinition.taskDefinitionArn" --output text)
+    - aws ecs update-service --cluster $AWS_ECS_UAT_CLUSTER --service $AWS_ECS_UAT_CLUSTER_SERVICE --task-definition $taskDefinitionArn > $SERVICE_FILE > $SERVICE_FILE
+    - chmod +x ./cicd/check_ecs_service_active.sh
+    - ./cicd/check_ecs_service_active.sh $AWS_ECS_UAT_CLUSTER $AWS_ECS_UAT_CLUSTER_SERVICE $taskDefinitionArn
+    - echo deploy success
+  artifacts:
+    paths:
+      - $TEMP_CACHE_FILE
+      - $SERVICE_FILE
+
+show_uat_deploy_events:
+  stage: other
+  environment:
+    name: uat
+    url: $STAGING_URL
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'master'
+  when: manual
+  script:
+    - aws ecs describe-services --cluster $AWS_ECS_UAT_CLUSTER --services $AWS_ECS_UAT_CLUSTER_SERVICE --query "services[0].events[:20]"
+
+# ------------------- prod job start ------------------- #
+
+prod-initialize-job:
+  stage: initialize
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  environment:
+    name: production
+    url: $PROD_URL
+  when: manual
+  only:
+    - master
+  script:
+    - echo 'prod initialize job'
+    - aws ecr get-login-password --region $AWS_DEFAULT_REGION > $TEMP_CACHE_FILE
+    - ls
+  artifacts:
+    paths:
+      - $TEMP_CACHE_FILE
+
+prod-build-job:
+  stage: build
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: production
+    url: $PROD_URL
+  only:
+    - master
+  needs: [ prod-initialize-job ]
+  dependencies:
+    - prod-initialize-job
+  artifacts:
+    paths:
+      - $TEMP_CACHE_FILE
+  script:
+    - ls
+    - cp $PROD_ENV_FILE ./.env
+    - sed -i "s/<!-- GIT HASH -->/$CI_COMMIT_SHORT_SHA/g" src/app/layout.tsx
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/$COMMIT_DATE/g" src/app/layout.tsx
+    - docker build -t $AWS_ECR_PROD_REPO:prod_$CI_COMMIT_SHORT_SHA .
+    - cat $TEMP_CACHE_FILE  | docker login --username AWS --password-stdin $AWS_ECR
+    - docker push $AWS_ECR_PROD_REPO:prod_$CI_COMMIT_SHORT_SHA
+    - echo "v$COMMIT_DATE.$CI_COMMIT_SHORT_SHA" > version.txt
+    - echo build success
+  artifacts:
+    paths:
+      - version.txt
+    expire_in: 1 week
+
+prod-deploy-job:
+  stage: deploy
+  environment:
+    name: production
+    url: $PROD_URL
+  only:
+    - master
+  tags:
+    - edwin-runner-docker
+  needs: [ prod-build-job ]
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  script:
+    - ls
+    - aws ecs describe-services --cluster $AWS_ECS_PROD_CLUSTER  --services $AWS_ECS_PROD_CLUSTER_SERVICE --query "services[0].deployments[0].taskDefinition" --output text > $ROLLBACK_CACHE_FILE
+    - sed "s/<%=imageVersion%>/prod_$CI_COMMIT_SHORT_SHA/" cicd/taskDefinition.prod.json > taskDefinition_temp.json
+    - taskDefinitionArn=$(aws ecs register-task-definition --cli-input-json file://taskDefinition_temp.json --query "taskDefinition.taskDefinitionArn" --output text)
+    - echo $taskDefinitionArn
+    - aws ecs update-service --cluster $AWS_ECS_PROD_CLUSTER --service $AWS_ECS_PROD_CLUSTER_SERVICE --task-definition $taskDefinitionArn > $SERVICE_FILE
+    - chmod +x ./cicd/check_ecs_service_active.sh
+    - ./cicd/check_ecs_service_active.sh $AWS_ECS_PROD_CLUSTER $AWS_ECS_PROD_CLUSTER_SERVICE $taskDefinitionArn
+    - echo deploy success
+  artifacts:
+    paths:
+      - $ROLLBACK_CACHE_FILE
+      - $SERVICE_FILE
+
+show_prod_deploy_events:
+  stage: other
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  environment:
+    name: production
+    url: $PROD_URL
+  when: manual
+  only:
+      - master
+  script:
+    - aws ecs describe-services --cluster $AWS_ECS_PROD_CLUSTER --services $AWS_ECS_PROD_CLUSTER_SERVICE --query "services[0].events[:20]"
+
+prd-tg-notification:
+  stage: notify
+  tags:
+    - edwin-runner-shell
+  needs: ["prod-build-job","prod-deploy-job"]
+  script:
+    - VERSION=$(cat version.txt)
+    - LOG=$(git log --pretty=format:"%an - %s" --no-merges $(git rev-parse HEAD~1)..HEAD)
+    - MESSAGE="<b>ab77 PC端</b>%0A版本:<b>$VERSION</b>%0A$LOG"
+    - 'curl -s -X POST https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage -d chat_id=$TELEGRAM_CHAT_ID -d text="$MESSAGE" -d parse_mode=HTML'
+  only:
+    - master
+
+rollback_prod:
+  stage: other
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  only:
+    - master
+  environment:
+    name: production
+    url: $PROD_URL
+  when: manual
+  artifacts:
+    paths:
+      - $ROLLBACK_CACHE_FILE
+      - $SERVICE_FILE
+  script:
+    - ls
+    - cat $ROLLBACK_CACHE_FILE
+    - echo "Rolling back production deployment..."
+    - rollTaskDefinitionArn=$(cat $ROLLBACK_CACHE_FILE)
+    - echo $rollTaskDefinitionArn
+    - aws ecs update-service --cluster $AWS_ECS_PROD_CLUSTER --service $AWS_ECS_PROD_CLUSTER_SERVICE --task-definition $rollTaskDefinitionArn > $SERVICE_FILE
+    - chmod +x ./cicd/check_ecs_service_active.sh
+    - ./cicd/check_ecs_service_active.sh $AWS_ECS_PROD_CLUSTER $AWS_ECS_PROD_CLUSTER_SERVICE $rollTaskDefinitionArn
+    - echo deploy success
+# ------------------- prod job end ------------------- #
+rebase-qa-branch:
+  stage: rebase
+  tags:
+    - edwin-runner-shell
+  only:
+    - master
+  environment:
+    name: production
+    url: $PROD_URL
+  needs:
+    - prod-deploy-job
+  before_script:
+    - echo 'qa rebase job'
+    - echo $GITLAB_ACCESS_TOKEN
+    - echo $CI_REPOSITORY_URL
+    - git config --global user.name "cicd"
+    - git config user.email
+    - git status
+    - git push --delete http://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_REPOSITORY_URL#*@} qa || true
+    - git branch -D qa || true
+  script:
+    - git checkout -b qa
+    - git push --set-upstream http://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_REPOSITORY_URL#*@} qa

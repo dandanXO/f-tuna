@@ -1,0 +1,93 @@
+.details {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .payment-details-top {
+    padding: 0 16px;
+
+    .payment-details-time {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      line-height: 18px;
+      color: #8f0000;
+    }
+
+    .payment-details-qrcode {
+      margin: 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      height: 110px;
+      border-radius: 5px;
+      border: 1px solid rgba(40, 40, 40, 0.25);
+    }
+  }
+
+  .footer {
+    margin-top: auto;
+    padding: 0 12px;
+
+    .deposit-cancel {
+      margin: 10px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      i {
+        margin-right: 8px;
+        width: 16px;
+        height: 16px;
+        background: url('/assets/wallet/deposit_cancel.svg') no-repeat center
+          center;
+        background-size: 100% 100%;
+      }
+    }
+
+    .tips {
+      margin-bottom: 20px;
+      font-size: 10px;
+      text-align: center;
+      color: #939393;
+    }
+  }
+}
+
+.deposit-cancel-popup {
+  line-height: 24px;
+  text-align: center;
+  color: #27272a;
+
+  .content {
+    margin-bottom: 24px;
+
+    img {
+      margin: 0 auto 44px;
+    }
+
+    p {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+
+      &.title {
+        margin-bottom: 8px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+
+    .cancel {
+      background: #c4c4cf;
+    }
+  }
+}

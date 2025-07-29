@@ -1,0 +1,22 @@
+.progress-all {
+  display: flex;
+  width: 100%;
+  .progress-left {
+    flex: 1;
+    border-radius: 16px;
+    border: 1px solid #eaeaf0;
+    background: #ffffff;
+    margin-right: 8px;
+    height: 112px;
+    padding: 10px 12px;
+  }
+  .progress-right {
+    flex: 1;
+    border-radius: 16px;
+    border: 1px solid #eaeaf0;
+    background: #ffffff;
+    margin-left: 8px;
+    height: 112px;
+    padding: 10px 12px;
+  }
+}

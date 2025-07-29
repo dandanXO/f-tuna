@@ -1,0 +1,135 @@
+.euro-league-profit-detail {
+  margin-top: -10px;
+  display: flex;
+  flex-direction: column;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px 1px rgba(221, 227, 249, 0.8);
+
+    th,
+    td {
+      width: 25%;
+      height: 36px;
+      text-align: center;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 20px;
+      border-bottom: 1px solid rgba(221, 227, 249, 0.8);
+    }
+
+    th {
+      color: #fff;
+      font-weight: 500;
+      background: #c8aa72;
+      border-right: 1px solid #fff;
+
+      &:first-child {
+        border-radius: 8px 0 0 0;
+      }
+
+      &:last-child {
+        border-radius: 0 8px 0 0;
+        border-right: none;
+      }
+    }
+
+    td {
+      color: #27272a;
+      border-right: 1px solid rgba(221, 227, 249, 0.8);
+    }
+
+    tr:last-child td {
+      //border-bottom: none;
+    }
+
+    td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td:first-child {
+      border-radius: 0 0 0 8px;
+    }
+
+    tr:last-child td:last-child {
+      border-radius: 0 0 8px 0;
+    }
+  }
+
+  .profit-configs-table {
+    width: 100%;
+    margin-top: 16px;
+
+    table {
+      tr:first-child th {
+        &:first-child {
+          border-radius: 8px 0 0 0;
+        }
+
+        &:last-child {
+          border-radius: 0 8px 0 0;
+        }
+      }
+
+      tr:nth-child(2) th {
+        border-radius: 0;
+      }
+    }
+  }
+
+  .profit-records-table {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .bonus-btn {
+    padding: 0 8px;
+    width: auto;
+    min-width: 111px;
+    height: 20px;
+    border-radius: 24px;
+    font-size: 10px;
+    background: #ffffff;
+    border: 1.2px solid #645948;
+    color: #645948;
+    &.achieved {
+      background: #ffffff;
+      border: 1.2px solid #26a17b;
+      color: #26a17b;
+      &:deep(.van-button__content) {
+        &::before {
+          content: '';
+          width: 15px;
+          height: 15px;
+          background: url('/promotion/details/achieved.svg') no-repeat center
+            center;
+          background-size: 100% 100%;
+        }
+      }
+    }
+    &.active {
+      background: #645948;
+      color: #ffffff;
+      border: none;
+    }
+    &.not-achieved:deep(.van-button__content) {
+      &::before {
+        content: '';
+        margin-right: 5px;
+        width: 8px;
+        height: 8px;
+        background: url('/promotion/details/not-reached.svg') no-repeat center
+          center;
+        background-size: 100% 100%;
+      }
+    }
+    &.van-button--disabled {
+      opacity: 1;
+    }
+    &.progress {
+    }
+  }
+}

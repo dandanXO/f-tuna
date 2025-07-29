@@ -1,0 +1,129 @@
+.banner-container {
+  width: 100%;
+  height: 304px;
+  background: url('/assets/home/promo/bg2.jpg') no-repeat left top / 100% 100%;
+  //background-color: #000000;
+  .content {
+    position: relative;
+    margin: 52px auto;
+    max-width: 1200px;
+    height: 200px;
+    background: url('/assets/home/bannerUI/banner-bg.png') no-repeat left top /
+      100% 100%;
+    cursor: pointer;
+    //box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-top: 2px solid;
+      border-bottom: 2px solid;
+      border-image: linear-gradient(
+        to right,
+        rgba(115, 95, 68, 0) 0%,
+        rgba(217, 179, 128, 1) 50%,
+        rgba(115, 215, 0, 0) 100%
+      );
+      border-image-slice: 1;
+      opacity: 0;
+      transition: opacity 1s ease-in-out; // 过渡效果
+      pointer-events: none; //不影响点击事件
+      z-index: 3;
+      animation: borderFadeInOut 2s infinite;
+    }
+
+    .image1 {
+      position: absolute;
+      top: 5%;
+      z-index: 1;
+      //min-width: 1728px;
+      height: 200px;
+      animation: zoomOutIn 2s infinite;
+    }
+
+    .image2 {
+      position: absolute;
+      top: 5%;
+      z-index: 2;
+      //min-width: 1728px;
+      height: 200px;
+      animation: zoomInOut 2s infinite;
+    }
+
+    .image-button {
+      position: absolute;
+      top: 76%;
+      right: 25%;
+      z-index: 3;
+      min-width: 158px;
+      height: 32px;
+      border-radius: 3.668px;
+      //border: 0.625px solid #FFF;
+      background: linear-gradient(180deg, #edd6b2 0%, #675018 100%);
+      //box-shadow: 0px 1.875px 0px 0px #48291A;
+      color: #463618;
+      font-size: 13.75px;
+      font-weight: 700;
+      line-height: normal;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: inherit;
+        padding: 1px; /* 内边距 */
+        //background: linear-gradient(0deg, #562d17 0%,#fad400 50%, #562d17 100%);
+        background: radial-gradient(circle, #fad400 0%, #562d17 100%);
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: destination-out;
+        mask-composite: exclude;
+        z-index: 4;
+      }
+    }
+  }
+}
+
+@keyframes zoomInOut {
+  0%,
+  100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes zoomOutIn {
+  0%,
+  100% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes borderFadeInOut {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}

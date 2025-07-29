@@ -1,0 +1,177 @@
+.PromoList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  column-gap: 27px;
+
+  .PromoItem {
+    //flex: 1 1 calc(33.333% - 16px);
+    //max-width: calc(33.333% - 16px);
+    width: 382px;
+    height: 348px;
+    border-radius: 16px;
+    transition: all 0.2s linear;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    //margin-bottom: 27px;
+    //border: 1px solid #eaeaf0;
+    margin-bottom: 27px;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    //background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 16.83%, rgba(0, 0, 0, 0.117) 54.07%);
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    &:nth-last-child(-n + 3) {
+      margin-bottom: 0; // 移除最后一行的底部间距
+    }
+
+    .promoImage {
+      width: 382px;
+      height: 228px;
+      border-radius: 16px 16px 0px 0px;
+    }
+
+    .btn {
+      width: 184px;
+      height: 48px;
+      background-color: #ffffff;
+      color: rgba(30, 30, 30, 1);
+      border-radius: 40px;
+      box-shadow: 0px 12px 8px 0px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      padding: 0 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    .newIcon {
+      position: absolute;
+      width: auto;
+      //height: 20px;
+      max-height: 36px;
+      top: 0px;
+      left: 0px;
+      //border-radius: 5px;
+      //background: var(
+      //                --rose-gold-v2,
+      //                linear-gradient(135deg, #c5a76e 0%, #f0d39b 100%)
+      //);
+      //box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+      //font-weight: 700;
+      //font-size: 12px;
+      //text-align: center;
+      //line-height: 20px;
+      //color: #ffffff;
+    }
+
+    .playNow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      min-width: 118px;
+      height: 30px;
+      //padding: 0 8px;
+      background: #27272a;
+      border-radius: 0px 16px 0px 60px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      line-height: 30px;
+    }
+
+    .detail-box {
+      position: absolute;
+      width: 382px;
+      height: 120px;
+      bottom: 0px;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      background-color: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 0px 0px 16px 16px;
+
+      .title {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 24px; /* 150% */
+        color: #27272a;
+        //white-space: normal;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2; /* 限制显示两行 */
+        overflow: hidden;
+        text-overflow: ellipsis;
+        height: 48px;
+      }
+
+      .description {
+        color: #808089;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .timeDuration {
+        color: #1e1e1e;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+      }
+
+      .divider {
+        display: flex;
+        height: 1px;
+        width: 100%;
+        background: #eaeaf0;
+        margin: 8px auto;
+      }
+
+      .right-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px 0px 12px 0px;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #27272a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+
+  &::after {
+    content: '';
+    flex: 1 1 calc(33.333% - 16px);
+    max-width: calc(33.333% - 16px);
+  }
+}
+
+// .promoList-banner {
+//   width: 100%;
+//   height: 320px;
+//   background:
+//     url('/promotion/promo-banner.jpg') no-repeat center / 100%,
+//     100%;
+//   border-radius: 16px;
+//   margin-bottom: 52px;
+// }

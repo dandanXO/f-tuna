@@ -1,0 +1,36 @@
+.logo {
+  width: 200px;
+  height: 200px;
+  background: url('/assets/loading-logo.svg') no-repeat center / 100%;
+  animation: scaleAni 1s linear infinite alternate;
+  filter: drop-shadow(0 0 15px rgba(0, 0, 0, 1));
+}
+
+@keyframes scaleAni {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.1s linear;
+}
+
+.fixed {
+  z-index: 3000;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.textColumn {
+  flex-direction: column;
+}

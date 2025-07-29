@@ -1,0 +1,188 @@
+.spring-festival-ranking-detail {
+  margin-top: -10px;
+  display: flex;
+  flex-direction: column;
+
+  .records-content {
+    display: flex;
+    flex-direction: column;
+
+    .records-title {
+      color: #27272a;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 26px;
+    }
+
+    .date-selector {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 10px 0px;
+      gap: 8px;
+      justify-content: center;
+
+      button {
+        padding: 2px 8px 1px 8px;
+        border-radius: 8px;
+        border: 1px solid #EBECED;
+        background: #FFF;
+        cursor: pointer;
+        color: #171B1C;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+        text-align: center;
+
+        &.date-pick{
+          min-width: 88px;
+
+          &.selected {
+            padding: 2px 12px 1px 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            background: #C8AA72;
+            color: #ffffff;
+          }
+        }
+
+        &.arrow {
+          border: none;
+          font-size: 24px;
+          color: #171B1C;
+          padding: 0px;
+          padding-top: 3px;
+          min-width: 24px;
+          height: 24px;
+
+          &.left{
+            margin-right: 8px;
+          }
+
+          &.right{
+            margin-left: 8px;
+          }
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+          opacity: 0.5;
+          color: #D6D9DB;
+        }
+      }
+    }
+  }
+
+  .rewards-table, .records-table {
+    width: 100%;
+    margin: 16px auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      box-shadow: 0px 2px 4px 1px rgba(221, 227, 249, 0.8);
+
+      th,
+      td {
+        width: 25%;
+        height: 36px;
+        text-align: center;
+        padding: 8px;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+        border-bottom: 1px solid rgba(221, 227, 249, 0.8);
+      }
+
+      th {
+        color: #fff;
+        font-weight: 500;
+        background: #c8aa72;
+        border-right: 1px solid #fff;
+
+        &:first-child {
+          border-radius: 8px 0 0 0;
+        }
+
+        &:last-child {
+          border-radius: 0 8px 0 0;
+          border-right: none;
+        }
+      }
+
+      td {
+        color: #27272a;
+        border-right: 1px solid rgba(221, 227, 249, 0.8);
+      }
+
+      td:last-child {
+        border-right: none;
+      }
+
+      .merge-col {
+        border-left: 1px solid rgba(221, 227, 249, 0.8);
+      }
+
+      tr:last-child td:first-child {
+        border-radius: 0 0 0 8px;
+      }
+
+      tr:last-child td:last-child {
+        border-radius: 0 0 8px 0;
+      }
+    }
+  }
+
+  .rewards-table table td{
+    padding: 2px 1px;
+  }
+
+  .records-table {
+    margin-top: 0px;
+  }
+
+  .records-pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      padding: 2px 8px 1px 8px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid #ebeced;
+      background: #fff;
+      color: #171b1c;
+      min-width: 24px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 20px;
+
+      &.selected {
+        padding: 2px 12px 1px 12px;
+        border-radius: 8px;
+        background: #c8aa72;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      &.arrow {
+        border: none;
+        font-size: 20px;
+        color: #171B1C;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        color: #D6D9DB;
+      }
+    }
+  }
+}

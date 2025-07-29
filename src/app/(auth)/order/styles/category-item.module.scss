@@ -1,0 +1,154 @@
+.category-item {
+  border-radius: 16px;
+  border: 1px solid var(--Grayscale-300, #eaeaf0);
+  padding: 12px 12px 0px 12px;
+  margin-top: 12px;
+  height: 92px;
+  cursor: pointer;
+  display: flex;
+  position: relative;
+  &:first-child {
+    margin-top: 0;
+  }
+  &:hover,
+  &.active {
+    background: var(--Primary-Gold-100, #fffbf3);
+  }
+  .game-pic {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--Primary-Gold-Linear-Primary, #e9c98c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $AB-grey-900;
+    :deep(.van-image) {
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    :deep(img) {
+      width: 25px;
+      height: auto;
+    }
+  }
+  .info {
+    flex: 1;
+    height: 56px;
+    padding-left: 16px;
+    .info-t {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      flex: 1 0 0;
+      color: var(--Primary-Gold-500, #dfbf83);
+
+      /* 24 - Medium heading 2/RE */
+
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 32px; /* 133.333% */
+      vertical-align: middle;
+      .win-money {
+        flex: 1;
+      }
+      &.win {
+        /* color: var(--Primary-Green-500, #00b589); */
+      }
+      &.lose {
+        color: #bb1313;
+      }
+      &.equal {
+        color: #27272a;
+      }
+      .bet-counts {
+        text-align: right;
+
+        /* 24 - Medium heading 2/RE */
+
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 32px; /* 133.333% */
+        position: relative;
+        right: 12px;
+        &::after {
+          content: 'bet';
+          display: block;
+          position: absolute;
+          right: -20px;
+          top: 2px;
+          text-align: right;
+
+          /* 10 - Descripton, Caption/SB */
+
+          font-size: 10px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 15px; /* 150% */
+        }
+      }
+    }
+    .info-b {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      .text {
+        color: var(--Grayscale-500, #808089);
+        /* 12 - Body text 0, Descript, Caption/SB */
+
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 20px; /* 166.667% */
+      }
+      .bet-money {
+        color: var(--Grayscale-800, #27272a);
+
+        /* 12 - Body text 0, Descript, Caption/SB */
+
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 20px; /* 166.667% */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+      }
+      .arrow {
+        color: var(--Grayscale-800, #27272a);
+        /* 12 - Body text 0, Descript, Caption/M */
+
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px; /* 166.667% */
+        padding: 0 5px;
+      }
+      .game-name {
+        color: var(--Grayscale-800, #27272a);
+
+        /* 12 - Body text 0, Descript, Caption/M */
+
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px; /* 166.667% */
+        opacity: 0.45;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+  .icon-enter {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}

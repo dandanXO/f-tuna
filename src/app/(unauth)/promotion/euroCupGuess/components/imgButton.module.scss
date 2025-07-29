@@ -1,0 +1,70 @@
+.img-button-mid {
+  width: 139px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0px 24px;
+  padding-bottom: 22px;
+  .b-num {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: left;
+    color: #1e1e1e;
+  }
+  .b-num-0 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: left;
+    color: #f0f0f0;
+  }
+  .b-num-0 {
+    font-size: 14px;
+    text-align: right;
+    color: #f0f0f0;
+  }
+  .b-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    margin: 2px 0 16px 0;
+  }
+  .b-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: left;
+  }
+  .b-button {
+    margin-top: 10px;
+    height: 31px;
+    padding: 5.5px 24px;
+    border-radius: 20px;
+    background: #dfbf83;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+  .b-button-desible {
+    margin-top: 10px;
+    height: 31px;
+    padding: 5.5px 24px;
+    border-radius: 20px;
+    background: #0000000d;
+    color: #00000026;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+    &:hover {
+      cursor: not-allowed;
+    }
+  }
+}

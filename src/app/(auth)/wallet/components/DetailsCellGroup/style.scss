@@ -1,0 +1,50 @@
+.detail-cell-group {
+  .details-cell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+
+    .detail-cell-label {
+    }
+
+    .detail-cell-content {
+      font-weight: 600;
+    }
+  }
+
+  .details-cell-alone {
+    height: 60px;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 4px;
+    border-bottom: 0 !important;
+
+    .top,
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+
+      .content {
+        font-weight: 600;
+        line-height: 20px;
+      }
+    }
+  }
+
+  .details-cell__highlight {
+    border-top: 1px solid #eaeaf0;
+    border-bottom: 1px solid #eaeaf0;
+    background: #f8f8f8;
+  }
+
+  .amount {
+    margin-left: 12px;
+    color: #1e1e1e;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+}

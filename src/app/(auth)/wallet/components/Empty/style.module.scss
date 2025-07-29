@@ -1,0 +1,23 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 0;
+
+  .emptyDesc {
+    margin-top: 15px;
+    line-height: 20px;
+    color: #808089;
+    font-size: 12px;
+    text-align: center;
+
+    p {
+      margin-bottom: 8px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+.funding {
+  height: 100%;
+  line-height: 20px;
+
+  .listWrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .filter {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 0 12px;
+
+    .trigger {
+      flex: 1;
+      display: flex;
+      width: 136px;
+      height: 32px;
+      padding: 0 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: #27272a;
+      color: #fff;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 16px;
+      outline: none;
+
+      i {
+        width: 24px;
+        height: 24px;
+        background: url('/assets/wallet/filter_icon.svg') no-repeat center
+          center;
+        background-size: 100% 100%;
+        transition: transform 0.2s ease-out;
+      }
+
+      &[data-state='open'] {
+        i {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .content {
+      background-color: var(--Grayscale-800, #27272a);
+    }
+  }
+
+  .list {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      padding: 0 16px;
+      background: #ffffff;
+      border-top: 1px solid #eaeaf0;
+      cursor: pointer;
+
+      &:last-child {
+        border-bottom: 1px solid #eaeaf0;
+      }
+
+      &.highlight {
+        background: linear-gradient(90deg, #910606 4.37%, #fff 69.39%);
+
+        .left {
+          .amount {
+            color: #ffffff;
+          }
+
+          .add {
+            color: #ffffff;
+          }
+
+          .reduce {
+            color: #ffffff;
+          }
+        }
+      }
+
+      .left {
+        width: 40%;
+        display: flex;
+        align-self: center;
+        gap: 8px;
+
+        .icon-type {
+          font-size: 20px;
+          font-weight: 500;
+        }
+
+        .amount {
+          font-weight: 600;
+        }
+      }
+
+      .right {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .rightContent {
+          flex: 1;
+
+          .time {
+            margin-left: 8px;
+            color: #939394;
+          }
+        }
+
+        .icon-arrow {
+          width: 20px;
+          height: 20px;
+          background: url('/assets/wallet/icon_list_arrow.svg') no-repeat center
+            center;
+          background-size: 100% 100%;
+        }
+      }
+    }
+  }
+
+  .details {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .footer {
+      padding: 24px 12px;
+      margin-top: auto;
+    }
+  }
+}

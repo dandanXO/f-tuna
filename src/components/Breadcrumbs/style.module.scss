@@ -1,0 +1,17 @@
+.breadcrumbs {
+  margin-top: 16px;
+  margin-bottom: 10px;
+  color: var(--Grayscale-100, #fff);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    color: var(--Primary-Gold-400, #f3d7a3);
+  }
+  &:hover {
+    cursor: pointer;
+  }
+}

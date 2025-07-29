@@ -1,0 +1,60 @@
+.noticePopup {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  min-height: 260px;
+  padding: 12px;
+  border-radius: 24px;
+  border: 2px solid #eaeaf0;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  .close {
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    &:focus {
+      outline: none;
+    }
+  }
+  .title {
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .content {
+    margin-bottom: 12px;
+  }
+  .arrows {
+    margin: auto 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    span {
+      width: 24px;
+      height: 24px;
+      background: url('/assets/components/notice_popup_arrow.svg') no-repeat
+        center center / 100% 100%;
+      cursor: pointer;
+      &.right {
+        margin-left: auto;
+        transform: rotate(180deg);
+      }
+    }
+  }
+  .button {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 48px;
+    padding: 8px 12px;
+    border-radius: 40px;
+    background: #27272a;
+    color: #ffffff;
+    font-weight: 700;
+    &:focus {
+      outline: none;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.empty-container {
+  width: 100%;
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 10px 0;
+  flex-direction: column;
+  row-gap: 10px;
+  .text {
+    font-size: 20px;
+    font-weight: bold;
+  }
+}
