@@ -1,0 +1,50 @@
+@import 'mixins';
+
+// ======= CSS变量导出 =======
+:root {
+  // New Design
+  --color-w1: #c2f200; // 主色
+  --color-w2: #f3fccc; // 选中背景色
+  --color-w3: #373840; // 按钮
+  --color-w4: #888888; // 提示文字，图标色，分割线
+  --color-w5: #000000; // 一级文字，图标色
+  --color-w5-Opposite: #ffffff;
+  --color-w6: #f1f5f9; // 底背景
+  --color-w7: #ffffff; // 内容背景，卡片背景
+  --color-w8: #00000014; // 次卡片背景色，半透明色
+  --color-w9: #f7f9fb; // 输入框背景色，下拉框背景
+  --color-w10: #eef1f5; // 弹窗背景
+  --color-w11: #0000001a; // 分割线-半透明色
+  --color-w12: #ff0000; // 涨跌，报错
+  --color-w13: #00bd16; // 涨跌，成功
+  --color-w14: #000000b2; // 二级文字,图标色，半透明色
+  --color-w15: #f4a700; // 进行中
+
+  --color-000000-w1: #000000;
+
+  --color-w7001: linear-gradient(90deg, rgba(226, 233, 244, 0.16) 0%, rgba(226, 233, 244, 0.6) 51.44%, rgba(226, 233, 244, 0.16) 100%);
+}
+
+html[data-theme='dark'] {
+  // New Design
+  --color-w1: #c2f200; // 主色
+  --color-w2: #273000; // 选中背景色
+  --color-w3: #373840; // 按钮
+  --color-w4: #888888; // 提示文字，图标色，分割线
+  --color-w5: #ffffff; // 一级文字，图标色
+  --color-w5-Opposite: #000000;
+  --color-w6: #141420; // 底背景
+  --color-w7: #1b1b28; // 内容背景，卡片背景
+  --color-w8: #ffffff14; // 次卡片背景色，半透明色
+  --color-w9: #2f323d; // 输入框背景色，下拉框背景
+  --color-w10: #1f1f2b; // 弹窗背景
+  --color-w11: #ffffff1a; // 分割线-半透明色
+  --color-w12: #ff0000; // 涨跌，报错
+  --color-w13: #00bd16; // 涨跌，成功
+  --color-w14: #ffffffb2; // 二级文字,图标色，半透明色
+  --color-w15: #f4a700; // 进行中
+
+  --color-000000-w1: var(--color-w1);
+
+  --color-w7001: linear-gradient(90deg, rgba(54, 54, 72, 0.2) 0%, rgba(54, 54, 72, 0.5) 51.44%, rgba(54, 54, 72, 0.2) 100%);
+}
